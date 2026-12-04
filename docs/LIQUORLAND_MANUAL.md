@@ -4,6 +4,27 @@ Liquorland's bot protection now rejects our automated visits (from GitHub's serv
 get past it. You can still add its prices yourself: browse the site as a normal visitor, save what your browser loaded, and
 import it. No automated visit to their site is involved. About 5 minutes per state, ideally weekly.
 
+## Easier: the capture extension (about 2 minutes a day)
+
+`extension/liquorland-capture/` is a small browser extension that keeps a copy of the beer list your browser loads while
+you browse Liquorland, and saves each state's whole list to `~/Downloads/beeroo-liquorland/` once you've paged through it.
+It never clicks, navigates or makes a request of its own: you do the browsing. A LaunchAgent imports each saved file
+straight away (same importer as below, so it goes to the cloud inbox), and another opens the beer list in Edge every day at
+17:00 as a reminder (`scripts/install_ll_capture.sh`; `--uninstall` removes both).
+
+**Install once (Edge):** open `edge://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the
+`extension/liquorland-capture` folder. In Edge's download settings, turn off **Ask me what to do with each download** (or
+the file waits for you to click Save).
+
+**Each day:** when the page opens, the panel at the bottom left says which state is due and its postcode. Set that state
+(**Set shopping method**, postcode, pick the suggestion, **Save location**, first store, **Save & continue**), then click
+**Show 80 results per page** and the next-page button until the last page. The panel counts the entries; at the end it
+says the state was saved. Don't apply other filters (they would capture only part of the list; the panel says so).
+One state a day covers all eight in a little over a week. Results: `data/ll_import.log`; a file that couldn't be imported
+is moved to `~/Downloads/beeroo-liquorland/failed/` with the reason next to it.
+
+## By hand with a HAR file
+
 **Why a HAR file and not "Save Page As" HTML?** The page's HTML only holds the 80 products on screen, and the prices and pack
 sizes come from data the page loads behind the scenes. A **HAR file** (a recording of those loads, which your browser saves
 in one click) holds all pages of the list in a single file, in the exact form the importer already understands. Saving

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Beeroo Liquorland capture",
+  "version": "1.0.0",
+  "description": "Saves the Liquorland beer list your browser loads while you browse, for Beeroo to import. It never clicks, navigates or makes requests.",
+  "permissions": ["storage", "downloads"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.liquorland.com.au/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.liquorland.com.au/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
